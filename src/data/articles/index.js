@@ -12,6 +12,8 @@ const articles = [
   require('./mini-seance-photo-noel-moselle'),
   require('./prix-photographe-professionnel-moselle'),
   require('./reussir-seance-portrait-femme'),
+  require('./seance-photo-rentree-scolaire-moselle'),
+
 ]
 
 // Trie du plus recent au plus ancien (par date de publication)
