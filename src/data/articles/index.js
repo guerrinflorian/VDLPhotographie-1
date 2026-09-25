@@ -13,6 +13,7 @@ const articles = [
   require('./prix-photographe-professionnel-moselle'),
   require('./reussir-seance-portrait-femme'),
   require('./seance-photo-rentree-scolaire-moselle'),
+  require('./comment-prendre-belle-photo-automne-moselle'),
 
 ]
 
