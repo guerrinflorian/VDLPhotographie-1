@@ -14,6 +14,7 @@ const articles = [
   require('./reussir-seance-portrait-femme'),
   require('./seance-photo-rentree-scolaire-moselle'),
   require('./comment-prendre-belle-photo-automne-moselle'),
+  require('./reportage-photo-miss-curvy-yutz'),
 
 ]
 
