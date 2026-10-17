@@ -2,16 +2,12 @@
   <header class="bg-white shadow-md sticky top-0 z-50">
     <div class="container mx-auto flex justify-between items-center px-4 py-4">
       <nuxt-link to="/" class="flex items-center">
-        <img
-          src="@/assets/logo_vdl_png.png"
-          alt="Logo VDL"
-          class="h-12 w-auto mr-3"
-        />
-        <div class="flex flex-col leading-tight">
-          <span class="text-3xl font-signature text-gray-500">Vdl</span>
-          <span class="text-xs tracking-widest text-gray-500 uppercase">Photographe</span>
-        </div>
-      </nuxt-link>
+  <img
+    src="@/assets/logo_vdl_png.png"
+    alt="VDL Photographe"
+    class="h-16 lg:h-20 w-auto"
+  />
+</nuxt-link>
 
       <nav class="hidden lg:flex items-center lg:space-x-3 xl:space-x-7 text-gray-700 font-medium">
         <nuxt-link to="/grossesse" class="nav-link">
