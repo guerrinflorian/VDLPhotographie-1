@@ -94,7 +94,12 @@
               v-for="(photo, index) in photos"
               :key="index"
               @click="activePhoto = index"
-              :class="{ 'ring-4 ring-[#C2A191]': activePhoto === index }"
+               :class="[
+                        activePhoto === index ? 'ring-4 ring-[#C2A191]' : '',
+                        index === 1
+                         ? 'bg-contain bg-center bg-no-repeat bg-black'
+                        : 'bg-cover bg-center bg-no-repeat'
+                        ]"
               class="w-20 h-20 bg-cover bg-center bg-no-repeat rounded-xl cursor-pointer transition-all duration-300 shadow-md"
               :style="'background-image: url(' + photo + ')'"
             ></div>
@@ -104,13 +109,17 @@
         <!-- Grille pour mobile -->
         <div class="md:hidden grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div
-            v-for="(photo, index) in photos.slice(0, 6)"
+            v-for="(photo, index) in photos.slice(0, 8)"
             :key="index"
+            :class="index === 1 ? 'aspect-[3/4] bg-black' : 'aspect-square'"
             class="group relative overflow-hidden rounded-xl aspect-square shadow-lg scroll-fade-in"
           >
             <img
               :src="photo"
-              :alt="`Photo portrait ${index + 1}`"
+              :alt="index === 1
+                ? 'Portrait masculin en studio avec microphone'
+                : `Photo portrait ${index + 1}`"
+              :class="index === 1 ? 'object-contain' : 'object-cover'"
               class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
             />
             <div
@@ -408,14 +417,14 @@ export default {
     data() {
     return {
       photos: [
+        require("../assets/portrait_8.jpg"),
+        require("../assets/portrait_7.jpg"),
         require("../assets/portrait_1.jpg"),
         require("../assets/portrait_2.jpg"),
         require("../assets/portrait_3.jpg"),
         require("../assets/portrait_4.jpg"),
         require("../assets/portrait_5.jpg"),
         require("../assets/portrait_6.jpg"),
-       // require("../assets/portrait_7.jpg"),
-       // require("../assets/portrait_8.jpg"),
        // require("../assets/portrait_9.jpg"),
       ],
       activePhoto: 0,
