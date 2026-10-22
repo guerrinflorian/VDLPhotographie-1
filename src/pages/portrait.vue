@@ -89,45 +89,46 @@
           </div>
 
           <!-- Miniatures -->
+          
           <div class="flex flex-wrap justify-center gap-3 mt-6">
             <div
               v-for="(photo, index) in photos"
               :key="index"
               @click="activePhoto = index"
-               :class="[
-                        activePhoto === index ? 'ring-4 ring-[#C2A191]' : '',
-                        index === 1
-                         ? 'bg-contain bg-center bg-no-repeat bg-black'
-                        : 'bg-cover bg-center bg-no-repeat'
-                        ]"
-              class="w-20 h-20 bg-cover bg-center bg-no-repeat rounded-xl cursor-pointer transition-all duration-300 shadow-md"
+              :class="[
+                activePhoto === index ? 'ring-4 ring-[#C2A191]' : '',
+                index === 1
+                  ? 'portrait-thumbnail-full'
+                  : 'bg-cover bg-center bg-no-repeat'
+              ]"
+              class="w-20 h-20 rounded-xl cursor-pointer transition-all duration-300 shadow-md"
               :style="'background-image: url(' + photo + ')'"
             ></div>
-          </div>
-        </div>
+            </div>
+          </div>          
 
         <!-- Grille pour mobile -->
-        <div class="md:hidden grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div
-            v-for="(photo, index) in photos.slice(0, 8)"
-            :key="index"
-            :class="index === 1 ? 'aspect-[3/4] bg-black' : 'aspect-square'"
-            class="group relative overflow-hidden rounded-xl aspect-square shadow-lg scroll-fade-in"
-          >
-            <img
-              :src="photo"
-              :alt="index === 1
-                ? 'Portrait masculin en studio avec microphone'
-                : `Photo portrait ${index + 1}`"
-              :class="index === 1 ? 'object-contain' : 'object-cover'"
-              class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
-            />
-            <div
-              class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-            ></div>
-          </div>
+        
+<div class="md:hidden grid grid-cols-1 sm:grid-cols-2 gap-4">
+  <div
+    v-for="(photo, index) in photos.slice(0, 8)"
+    :key="index"
+    :class="index === 1 ? 'portrait-card-full' : 'aspect-square'"
+    class="group relative overflow-hidden rounded-xl shadow-lg scroll-fade-in"
+  >
+    <img
+      :src="photo"
+      :alt="index === 1
+        ? 'Portrait masculin en studio avec microphone'
+        : `Photo portrait ${index + 1}`"
+      :class="index === 1 ? 'portrait-image-full' : 'portrait-image-cover'"
+    />
+    <div
+      class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+    ></div>
+  </div>
+</div>
         </div>
-      </div>
     </section>
 
     <!-- Section philosophie portrait avec animations -->
@@ -592,5 +593,38 @@ export default {
 
 .grid .scroll-fade-in:nth-child(3) {
   transition-delay: 0.3s;
+}
+
+.portrait-thumbnail-full {
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: #000;
+}
+
+.portrait-card-full {
+  aspect-ratio: 3 / 4;
+  background-color: #000;
+}
+
+.portrait-image-full,
+.portrait-image-cover {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform 300ms ease;
+}
+
+.portrait-image-full {
+  object-fit: contain;
+}
+
+.portrait-image-cover {
+  object-fit: cover;
+}
+
+.portrait-image-full:hover,
+.portrait-image-cover:hover {
+  transform: scale(1.1);
 }
 </style>
