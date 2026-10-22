@@ -15,7 +15,7 @@ const articles = [
   require('./seance-photo-rentree-scolaire-moselle'),
   require('./comment-prendre-belle-photo-automne-moselle'),
   require('./reportage-photo-miss-curvy-yutz'),
-
+  require("./seances-photo-noel-2026"),
 ]
 
 // Trie du plus recent au plus ancien (par date de publication)
