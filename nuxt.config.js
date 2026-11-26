@@ -116,6 +116,8 @@ module.exports = {
 
   css: ['~/assets/tailwind.css'],
 
+  plugins: [{ src: '~/plugins/season.client.js', mode: 'client' }],
+
   components: true,
 
   build: {

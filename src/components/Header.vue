@@ -1,13 +1,14 @@
 <template>
   <header class="bg-white shadow-md sticky top-0 z-50">
     <div class="container mx-auto flex justify-between items-center px-4 py-4">
-      <nuxt-link to="/" class="flex items-center">
-  <img
-    src="@/assets/logo_vdl_png.png"
-    alt="VDL Photographe"
-    class="h-16 lg:h-20 w-auto"
-  />
-</nuxt-link>
+      <nuxt-link to="/" class="relative flex items-center">
+        <img
+          src="@/assets/logo_vdl_png.png"
+          alt="VDL Photographe"
+          class="h-16 lg:h-20 w-auto"
+        />
+        <SeasonalDecor part="logo" />
+      </nuxt-link>
 
       <nav class="hidden lg:flex items-center lg:space-x-3 xl:space-x-7 text-gray-700 font-medium">
         <nuxt-link to="/grossesse" class="nav-link">
@@ -114,12 +115,18 @@
         </a>
       </div>
     </div>
+
+    <!-- Décor saisonnier (guirlande, frise...) accroché sous l'entête -->
+    <SeasonalDecor part="header" />
   </header>
 </template>
 
 <script>
+import SeasonalDecor from '~/components/seasonal/SeasonalDecor.vue'
+
 export default {
   name: "Header",
+  components: { SeasonalDecor },
   data() {
     return {
       menuOpen: false,
@@ -160,7 +167,7 @@ export default {
   left: 0;
   width: 0;
   height: 2px;
-  background-color: #C2A191;
+  background-color: var(--season-accent, #C2A191);
   border-radius: 2px;
   transition: width 0.3s ease;
 }
@@ -193,12 +200,12 @@ export default {
 }
 .nav-link-mobile:hover {
   color: #C2A191;
-  border-left-color: #C2A191;
+  border-left-color: var(--season-accent, #C2A191);
 }
 .nav-link-mobile.nuxt-link-exact-active {
   color: #C2A191;
-  border-left-color: #C2A191;
-  background-color: #C2A191/5;
+  border-left-color: var(--season-accent, #C2A191);
+  background-color: rgba(194, 161, 145, 0.06);
 }
 .nav-link-mobile.nuxt-link-exact-active .nav-icon {
   filter: invert(68%) sepia(20%) saturate(500%) hue-rotate(330deg) brightness(95%);
@@ -210,13 +217,13 @@ export default {
   justify-content: center;
   width: 40px;
   height: 40px;
-  background-color: #C2A191;
+  background-color: var(--season-accent, #C2A191);
   border-radius: 50%;
   margin-left: 8px;
   flex-shrink: 0;
   transition: background-color 0.3s;
 }
-.tel-btn:hover { background-color: #ad8e80; }
+.tel-btn:hover { background-color: var(--season-accent-dark, #ad8e80); }
 
 .tel-btn-mobile {
   display: flex;
@@ -224,7 +231,7 @@ export default {
   justify-content: center;
   width: 28px;
   height: 28px;
-  background-color: #C2A191;
+  background-color: var(--season-accent, #C2A191);
   border-radius: 50%;
   flex-shrink: 0;
 }

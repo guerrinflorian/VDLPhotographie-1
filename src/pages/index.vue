@@ -15,7 +15,10 @@
         <div class="absolute bottom-10 right-10 w-48 h-48 bg-[#ad8e80] rounded-full blur-3xl"></div>
       </div>
 
-      <div class="relative max-w-6xl mx-auto text-center w-full">
+      <!-- Décor saisonnier automatique (Noël, Pâques...) -->
+      <SeasonalHero />
+
+      <div class="relative z-[2] max-w-6xl mx-auto text-center w-full">
         <div>
           <h1 class="text-3xl md:text-5xl lg:text-6xl font-serif tracking-wide leading-tight mb-4 hero-title">
             <span class="block text-[#2E2B29]">VALERIA DANIELE LEONARDI</span>
@@ -204,8 +207,11 @@
 </template>
 
 <script>
+import SeasonalHero from '~/components/seasonal/SeasonalHero.vue'
+
 export default {
   name: 'Accueil',
+  components: { SeasonalHero },
 
   head() {
     return {
